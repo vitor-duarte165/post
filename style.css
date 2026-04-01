@@ -1,0 +1,116 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: linear-gradient(to right, rgb(20, 147, 220), rgb(117, 219, 209)); /* Fundo gradiente */
+    display: flex; /* Para centralizar o box */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    min-height: 100vh; /* Garante que o body ocupe toda a altura da viewport */
+    margin: 0;
+    padding: 20px; /* Adiciona um padding para evitar que o box encoste nas bordas em telas pequenas */
+    box-sizing: border-box; /* Garante que o padding não aumente o tamanho total */
+}
+
+.box {
+    color: white; /* Cor do texto dentro do box */
+    background-color: rgba(0, 0, 0, 0.6); /* Fundo semi-transparente para o box */
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%; /* Largura responsiva */
+    max-width: 500px; /* Largura máxima para telas maiores */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4); /* Sombra para o box */
+}
+
+fieldset {
+    border: 3px solid dodgerblue; /* Borda da fieldset */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+legend {
+    border: 1px solid dodgerblue;
+    padding: 10px;
+    text-align: center;
+    background-color: dodgerblue;
+    border-radius: 8px;
+    font-size: 1.2em; /* Tamanho maior para a legenda */
+    font-weight: bold;
+    color: white;
+}
+
+.inputBox {
+    position: relative;
+    margin-bottom: 30px; /* Espaçamento maior entre os campos */
+}
+
+.inputUser {
+    background: none;
+    border: none;
+    border-bottom: 1px solid white; /* Linha branca na parte inferior */
+    outline: none; /* Remove a borda de foco padrão */
+    color: white;
+    font-size: 1em; /* Tamanho de fonte padrão */
+    width: 100%;
+    letter-spacing: 1px;
+    padding: 8px 0px; /* Espaçamento interno para o texto */
+    transition: border-color 0.3s ease; /* Transição suave para a cor da borda */
+}
+
+/* Efeito de borda azul quando o input está em foco */
+.inputUser:focus {
+    border-bottom-color: dodgerblue;
+}
+
+.labelInput {
+    position: absolute;
+    top: 8px; /* Posição inicial da label */
+    left: 0px;
+    pointer-events: none; /* Impede que a label interfira no clique do input */
+    transition: .5s ease; /* Transição suave para a label */
+    color: rgba(255, 255, 255, 0.7); /* Cor da label um pouco mais clara */
+}
+
+/* Move a label para cima e muda a cor quando o input está em foco ou preenchido */
+.inputUser:focus ~ .labelInput,
+.inputUser:valid ~ .labelInput {
+    top: -15px; /* Posição final da label */
+    font-size: 0.8em; /* Tamanho menor para a label */
+    color: dodgerblue; /* Cor azul para a label */
+}
+
+.button {
+    text-align: center; /* Centraliza o botão */
+    margin-top: 30px;
+}
+
+input[type="submit"] {
+    background-image: linear-gradient(to right, rgb(20, 147, 220), rgb(117, 219, 209)); /* Gradiente para o botão */
+    width: 100%; /* Botão com largura total */
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.1em;
+    cursor: pointer; /* Mãozinha ao passar o mouse */
+    transition: background-image 0.5s ease; /* Transição suave para o background */
+    font-weight: bold;
+}
+
+input[type="submit"]:hover {
+    background-image: linear-gradient(to right, rgb(117, 219, 209), rgb(20, 147, 220)); /* Inverte o gradiente no hover */
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 600px) {
+    .box {
+        padding: 20px;
+    }
+
+    legend {
+        font-size: 1em;
+    }
+
+    input[type="submit"] {
+        padding: 12px;
+        font-size: 1em;
+    }
+}
